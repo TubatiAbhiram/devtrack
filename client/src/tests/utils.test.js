@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest';
+import { toApiPayload, toFormValues, validateApplication } from '../utils/applicationForm.js';
+import { formatDate, isoToLocalInput, localInputToIso, todayLocal } from '../utils/dates.js';
+
+const valid = { ...toFormValues(), companyName: 'Acme', jobRole: 'Intern', applicationDate: '2026-01-15' };
+
+describe('dates', () => {
+  it('formats a date-only value without shifting the day', () => {
+    expect(formatDate('2026-01-15')).toContain('15');
+  });
+
+  it('converts local input to an exact time and back', () => {
+    const iso = localInputToIso('2030-01-05T10:30');
+    expect(iso).toBe(new Date(2030, 0, 5, 10, 30).toISOString());
+    expect(isoToLocalInput(iso)).toBe('2030-01-05T10:30');
+  });
+
+  it('treats an empty interview as null', () => {
+    expect(localInputToIso('')).toBeNull();
+    expect(isoToLocalInput(null)).toBe('');
+  });
+});
+
+describe('validateApplication', () => {
+  it('accepts valid values, including an interview on the application date', () => {
+    expect(validateApplication(valid)).toEqual({});
+    expect(validateApplication({ ...valid, interviewDate: '2026-01-15T00:00' })).toEqual({});
+    expect(validateApplication({ ...valid, applicationDate: todayLocal() })).toEqual({});
+  });
+
+  it.each([
+    ['companyName', '   '],
+    ['jobRole', 'x'.repeat(101)],
+    ['applicationDate', ''],
+    ['applicationDate', '2999-01-01'],
+    ['interviewDate', '2026-01-14T23:59'],
+    ['jobUrl', 'example.com'],
+    ['jobUrl', 'javascript:alert(1)'],
+    ['notes', 'x'.repeat(2001)],
+  ])('rejects invalid %s', (field, value) => {
+    expect(Object.keys(validateApplication({ ...valid, [field]: value }))).toEqual([field]);
+  });
+});
+
+it('sends an empty interview date as null', () => {
+  expect(toApiPayload(valid).interviewDate).toBeNull();
+});
