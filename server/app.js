@@ -2,6 +2,10 @@ import cors from 'cors';
 import express from 'express';
 import { isDatabaseConnected } from './config/db.js';
 import { env } from './config/env.js';
+import { errorHandler, notFound } from './middleware/errorHandler.js';
+import { requireDatabase } from './middleware/requireDatabase.js';
+import applicationRoutes from './routes/applicationRoutes.js';
+import dashboardRoutes from './routes/dashboardRoutes.js';
 
 const app = express();
 
@@ -15,5 +19,11 @@ app.get('/api/health', (req, res) => {
     data: { database: connected ? 'connected' : 'disconnected' },
   });
 });
+
+app.use('/api/applications', requireDatabase, applicationRoutes);
+app.use('/api/dashboard', requireDatabase, dashboardRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;

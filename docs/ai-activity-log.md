@@ -24,3 +24,4 @@ Recorded by the developer after using Code0 in VS Code. None recorded yet.
 |---|---|
 | 1. Planning | Proposed the architecture, schema, API and dependencies. Approved by the developer. |
 | 2. Setup | Generated the server and client scaffolding, configuration and first smoke tests. |
+| 3. Backend | Generated the model, routes, controllers, validation, error handling and API tests. |
