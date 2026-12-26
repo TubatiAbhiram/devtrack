@@ -1,5 +1,5 @@
 import request from 'supertest';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { MongoMemoryServer } from 'mongodb-memory-server-core';
 import mongoose from 'mongoose';
 import { afterAll, describe, expect, it } from 'vitest';
 import app from '../app.js';

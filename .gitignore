@@ -2,6 +2,9 @@ node_modules/
 dist/
 coverage/
 
+# MongoDB downloaded for the server tests
+server/.cache/
+
 # Secrets: only the .env.example templates are committed
 .env
 .env.*
