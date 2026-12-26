@@ -33,8 +33,10 @@ describe('validateApplication', () => {
     ['jobRole', 'x'.repeat(101)],
     ['applicationDate', ''],
     ['applicationDate', '2999-01-01'],
+    ['applicationDate', '0026-12-20'],
     ['interviewDate', '2026-01-14T23:59'],
     ['jobUrl', 'example.com'],
+    ['jobUrl', 'http:example.com'],
     ['jobUrl', 'javascript:alert(1)'],
     ['notes', 'x'.repeat(2001)],
   ])('rejects invalid %s', (field, value) => {

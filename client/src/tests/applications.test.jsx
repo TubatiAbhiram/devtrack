@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as service from '../services/applicationService.js';
 import { acme, globex, renderApp } from './helpers.jsx';
@@ -47,6 +47,20 @@ describe('list and filters', () => {
     expect(screen.getByLabelText('Search')).toHaveValue('');
     // Clearing filters keeps the chosen order.
     expect(lastFilters()).toEqual({ search: '', status: '', sort: 'oldest' });
+  });
+
+  it('keeps every change when filters change faster than the page updates', async () => {
+    service.listApplications.mockResolvedValue([acme]);
+    renderApp('/applications');
+    await screen.findByRole('link', { name: 'Backend Intern' });
+
+    // Inside one act() call, both changes happen before React renders again.
+    act(() => {
+      fireEvent.change(screen.getByLabelText('Status'), { target: { value: 'Interview' } });
+      fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'oldest' } });
+    });
+
+    await waitFor(() => expect(lastFilters()).toEqual({ search: '', status: 'Interview', sort: 'oldest' }));
   });
 
   it('ignores a slow response that a newer request has replaced', async () => {
@@ -169,6 +183,17 @@ describe('form', () => {
     );
     expect(await screen.findByRole('heading', { name: 'Backend Intern' })).toBeInTheDocument();
     expect(url()).toBe('/applications/a1');
+  });
+
+  it('creates only one application when the button is double-clicked', async () => {
+    service.createApplication.mockReturnValue(new Promise(() => {}));
+    const user = renderApp('/applications/new');
+
+    await user.type(screen.getByLabelText(/Company name/), 'Acme');
+    await user.type(screen.getByLabelText(/Job role/), 'Intern');
+    await user.dblClick(screen.getByRole('button', { name: 'Add application' }));
+
+    expect(service.createApplication).toHaveBeenCalledOnce();
   });
 
   it('fills in the saved values when editing and keeps them if the server refuses', async () => {

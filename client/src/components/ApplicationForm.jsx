@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { toApiPayload, toFormValues, validateApplication } from '../utils/applicationForm.js';
+import {
+  EARLIEST_APPLICATION_DATE,
+  toApiPayload,
+  toFormValues,
+  validateApplication,
+} from '../utils/applicationForm.js';
 import { STATUSES } from '../utils/applicationOptions.js';
 import { todayLocal } from '../utils/dates.js';
 import FormField from './FormField.jsx';
@@ -66,6 +71,7 @@ export default function ApplicationForm({ application, submitLabel, cancelTo, on
       <FormField
         label="Application date"
         type="date"
+        min={EARLIEST_APPLICATION_DATE}
         max={todayLocal()}
         required
         {...fieldProps('applicationDate')}

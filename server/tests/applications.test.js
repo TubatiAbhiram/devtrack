@@ -74,10 +74,12 @@ describe('POST /api/applications', () => {
     ['applicationDate', '2026-02-31'],
     ['applicationDate', 5],
     ['applicationDate', dateOnly(3)],
+    ['applicationDate', '0026-12-20'],
     ['interviewDate', '2026-02-31T10:00:00Z'],
     ['interviewDate', '2030-01-01T10:00'],
     ['interviewDate', daysFromNow(-20)],
     ['jobUrl', 'not a url'],
+    ['jobUrl', 'http:example.com'],
     ['jobUrl', 'javascript:alert(1)'],
   ])('rejects invalid %s: %j', async (field, value) => {
     const response = await post({ [field]: value });
@@ -165,6 +167,7 @@ describe('GET /api/applications', () => {
     ['sort', 'sort=salary'],
     ['search', 'search=a&search=b'],
     ['search', `search=${'x'.repeat(101)}`],
+    ['search', 'search=a%00b'],
   ])('rejects an invalid %s parameter', async (field, query) => {
     const response = await request(app).get(`${URL}?${query}`);
     expect(response.status).toBe(400);

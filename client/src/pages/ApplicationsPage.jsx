@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import ApplicationCard from '../components/ApplicationCard.jsx';
 import ApplicationFilters from '../components/ApplicationFilters.jsx';
@@ -31,17 +31,20 @@ export default function ApplicationsPage() {
   );
   const { data: applications, setData, error, isLoading, reload } = useFetch(load);
 
+  // React Router applies URL changes in the background, so searchParams can be out of date
+  // when filters change in quick succession. Build each change on the latest one instead.
+  const latestParams = useRef(searchParams);
+  useEffect(() => {
+    latestParams.current = searchParams;
+  }, [searchParams]);
+
   const changeFilter = useCallback(
     (name, value) => {
-      setSearchParams(
-        (current) => {
-          const next = new URLSearchParams(current);
-          if (value) next.set(name, value);
-          else next.delete(name);
-          return next;
-        },
-        { replace: true },
-      );
+      const next = new URLSearchParams(latestParams.current);
+      if (value) next.set(name, value);
+      else next.delete(name);
+      latestParams.current = next;
+      setSearchParams(next, { replace: true });
     },
     [setSearchParams],
   );

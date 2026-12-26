@@ -1,5 +1,7 @@
 import { isoToLocalInput, localInputToIso, todayLocal } from './dates.js';
 
+export const EARLIEST_APPLICATION_DATE = '2000-01-01';
+
 const MAX_LENGTHS = {
   companyName: 100,
   jobRole: 100,
@@ -26,9 +28,8 @@ export const toApiPayload = (values) => ({
   interviewDate: localInputToIso(values.interviewDate),
 });
 
-function isWebUrl(value) {
-  return URL.canParse(value) && ['http:', 'https:'].includes(new URL(value).protocol);
-}
+// URL.canParse alone accepts "http:example.com", which browsers treat as a relative link.
+const isWebUrl = (value) => /^https?:\/\//i.test(value) && URL.canParse(value);
 
 // Gives quick feedback before sending. The server applies its own rules regardless.
 export function validateApplication(values) {
@@ -44,6 +45,8 @@ export function validateApplication(values) {
   // These values are all YYYY-MM-DD, so comparing them as text compares them as dates.
   if (!values.applicationDate) {
     errors.applicationDate = 'Application date is required';
+  } else if (values.applicationDate < EARLIEST_APPLICATION_DATE) {
+    errors.applicationDate = 'Application date must be in 2000 or later';
   } else if (values.applicationDate > todayLocal()) {
     errors.applicationDate = 'Application date cannot be in the future';
   } else if (values.interviewDate && values.interviewDate.slice(0, 10) < values.applicationDate) {

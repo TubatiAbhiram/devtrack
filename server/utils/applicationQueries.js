@@ -13,6 +13,9 @@ export function parseListQuery({ search = '', status = '', sort = 'newest' }) {
   // A repeated parameter, such as ?status=A&status=B, arrives as an array.
   if (typeof search !== 'string' || search.length > MAX_SEARCH_LENGTH) {
     fields.search = `Search must be a single value of ${MAX_SEARCH_LENGTH} characters or fewer`;
+  } else if (search.includes('\0')) {
+    // MongoDB refuses to run a regular expression that contains a null character.
+    fields.search = 'Search contains an invalid character';
   }
   if (status !== '' && !APPLICATION_STATUSES.includes(status)) {
     fields.status = `Status must be one of: ${APPLICATION_STATUSES.join(', ')}`;

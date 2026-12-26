@@ -71,3 +71,49 @@ Defects found and fixed:
 | "Clear filters" also reset the sort order | Browser check | Keep the sort order; test extended |
 
 Not yet tested: MongoDB Atlas, Postman, and browsers not based on Chromium.
+
+## Phase 5: testing and debugging (2026-12-26, Windows 11, Node 24.16.0)
+
+| Suite | Result |
+|---|---|
+| `npm test` in `server/` | 70 of 70 passed |
+| `npm test` in `client/` | 41 of 41 passed |
+
+### Fresh startup
+
+Cloned commit `bcd3c79` into an empty folder, ran `npm ci`, both test suites and the client
+build, then started both apps using the steps in `.env.example`. Everything worked. The test
+MongoDB binary was reused from an existing copy, so its 882 MB first-time download was not
+part of this check.
+
+### Defects found and fixed
+
+| Defect | Cause | Fix |
+|---|---|---|
+| Filter changes were lost when made in quick succession | React Router updates the URL in the background, so each change was built on an old URL | Build each change on the latest filters, kept in a ref |
+| A search containing a null character returned 500 | MongoDB rejects such regular expressions | Return 400 with a message |
+| `http:example.com` was accepted as a job URL | `URL.canParse` allows it, but browsers treat it as a relative link | Require `http://` or `https://` on both client and server |
+| Application year 0026 was accepted | Typing "26" in a date input sends 0026 | Require 2000 or later on both client and server |
+
+Each fix has a regression test and was rechecked in the running app, except that the
+client's own URL and year checks were covered by tests only.
+
+### Edge cases that already worked
+
+- A simultaneous edit and status change, a double delete and a double-clicked submit button.
+- Unicode names and search, 100-character names on a 375 px screen, and HTML in notes.
+- Port already in use, and four kinds of invalid connection string. None exposed the password.
+- MongoDB restarting: the server reconnected in about 6 seconds without a restart.
+
+### Speed
+
+Search time in the production build, including the 300 ms typing delay:
+
+| Records shown before searching | Time |
+|---|---|
+| 111 | 0.4 s |
+| 1,001 | 1.6 s |
+
+The list draws every record, so very long lists are slow. Pagination would fix this.
+
+Not yet tested: MongoDB Atlas, Postman, and browsers not based on Chromium.

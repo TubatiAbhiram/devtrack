@@ -13,9 +13,12 @@ export const APPLICATION_STATUSES = [
 // An application with one of these statuses has no interview left to attend.
 export const CLOSED_STATUSES = ['Selected', 'Rejected', 'Withdrawn'];
 
+// Catches slips such as typing "26" for the year, which date inputs send as 0026.
+const EARLIEST_APPLICATION_DATE = new Date('2000-01-01');
+
+// URL.canParse alone accepts "http:example.com", which browsers treat as a relative link.
 function isWebUrl(value) {
-  if (!value) return true;
-  return URL.canParse(value) && ['http:', 'https:'].includes(new URL(value).protocol);
+  return !value || (/^https?:\/\//i.test(value) && URL.canParse(value));
 }
 
 const applicationSchema = new mongoose.Schema(
@@ -42,6 +45,7 @@ const applicationSchema = new mongoose.Schema(
       type: Date,
       set: parseDateOnly,
       required: [true, 'Application date is required'],
+      min: [EARLIEST_APPLICATION_DATE, 'Application date must be in 2000 or later'],
       validate: {
         validator: (date) => date.getTime() <= Date.now() + MAX_UTC_OFFSET_MS,
         message: 'Application date cannot be in the future',
