@@ -1,0 +1,26 @@
+# AI activity log
+
+Code0 and Claude Code are different tools and are recorded separately.
+
+## Code0 activities
+
+Recorded by the developer after using Code0 in VS Code. None recorded yet.
+
+<!-- Copy this template for each real activity:
+
+### Activity N: title
+
+- **Development context:**
+- **Question or task given to Code0:**
+- **Code0's response or useful findings:**
+- **What I independently verified:**
+- **Implementation decision:**
+- **Final outcome:**
+-->
+
+## Claude Code contributions
+
+| Phase | Contribution |
+|---|---|
+| 1. Planning | Proposed the architecture, schema, API and dependencies. Approved by the developer. |
+| 2. Setup | Generated the server and client scaffolding, configuration and first smoke tests. |
