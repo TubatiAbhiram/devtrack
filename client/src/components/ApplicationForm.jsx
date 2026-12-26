@@ -40,6 +40,11 @@ export default function ApplicationForm({ application, submitLabel, cancelTo, on
     setSubmitError(null);
 
     const validationErrors = validateApplication(values);
+    // A date without a time looks the same as an empty field in values. Only the input itself
+    // knows the difference, and without this check the interview would be lost silently.
+    if (formRef.current.elements.interviewDate.validity.badInput) {
+      validationErrors.interviewDate = 'Enter both a date and a time';
+    }
     if (Object.keys(validationErrors).length > 0) {
       showErrors(validationErrors);
       return;

@@ -137,3 +137,21 @@ check missed this because it was pointed at an existing copy.
 
 The fix uses a fixed folder, `server/.cache`, and downloads in a setup step with no time limit.
 Installing the server no longer downloads MongoDB at all.
+
+## Phase 7: final review (2026-12-26, Windows 11, Node 24.16.0)
+
+| Check | Result |
+|---|---|
+| `npm test` in `server/` | 70 of 70 passed |
+| `npm test` in `client/` | 42 of 42 passed |
+| `npm audit` in both apps | No known vulnerabilities |
+| Search of the Git history for credentials and `.env` files | None found |
+
+### Defects found and fixed
+
+| Defect | Cause | Fix |
+|---|---|---|
+| An interview with a date but no time was dropped without warning | Browsers report a half-filled date field as empty | Check the field itself and ask for both parts. Regression test added, and rechecked in a browser |
+| Other devices on the same network could read and change the data | Express listens on every network address by default, and there is no login | Listen only on `127.0.0.1` unless `HOST` is set. Checked against the running server, not by an automated test |
+
+Not yet tested: MongoDB Atlas, Postman, and browsers not based on Chromium.

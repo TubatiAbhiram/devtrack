@@ -11,10 +11,10 @@ try {
 }
 
 // Express 5 passes listen errors, such as a port already in use, to this callback.
-app.listen(env.port, (error) => {
+app.listen(env.port, env.host, (error) => {
   if (error) {
     console.error(`Could not start the server: ${error.message}`);
     process.exit(1);
   }
-  console.log(`DevTrack API listening on http://localhost:${env.port}`);
+  console.log(`DevTrack API listening on http://${env.host}:${env.port}`);
 });

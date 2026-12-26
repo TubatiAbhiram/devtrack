@@ -158,6 +158,21 @@ describe('form', () => {
     expect(service.createApplication).not.toHaveBeenCalled();
   });
 
+  it('refuses a half-filled interview instead of saving without it', async () => {
+    const user = renderApp('/applications/new');
+    await user.type(screen.getByLabelText(/Company name/), 'Acme');
+    await user.type(screen.getByLabelText(/Job role/), 'Intern');
+    // Browsers report a date without a time as an empty value with badInput set.
+    // jsdom cannot represent a half-filled field, so set that state directly.
+    const interview = screen.getByLabelText('Interview date and time');
+    Object.defineProperty(interview, 'validity', { value: { badInput: true } });
+    await user.click(screen.getByRole('button', { name: 'Add application' }));
+
+    expect(screen.getByText('Enter both a date and a time')).toBeInTheDocument();
+    expect(interview).toHaveFocus();
+    expect(service.createApplication).not.toHaveBeenCalled();
+  });
+
   it('clears an error as its field is corrected, without moving the cursor', async () => {
     const user = renderApp('/applications/new');
     await user.click(screen.getByRole('button', { name: 'Add application' }));

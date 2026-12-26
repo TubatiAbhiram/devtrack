@@ -96,6 +96,7 @@ Copy `server/.env.example` to `server/.env` and fill in `MONGODB_URI`:
 |---|---|---|---|
 | `MONGODB_URI` | Yes | | MongoDB connection string |
 | `PORT` | No | `5000` | API port |
+| `HOST` | No | `127.0.0.1` | Network address to listen on. The default only accepts connections from your own computer |
 | `CLIENT_ORIGIN` | No | `http://localhost:5173` | The only address allowed to call the API from a browser |
 
 For Atlas, also create a database user and add your IP address to the project's access list. If the
@@ -232,7 +233,7 @@ Results on 26 December 2026 (Windows 11, Node.js 24.16.0):
 | Suite | Result | Covers |
 |---|---|---|
 | Server | 70 of 70 passed | Every endpoint, validation, search, sorting, dashboard figures, invalid and missing IDs, database failures |
-| Client | 41 of 41 passed | API client, form behaviour, filters, status changes, deleting, loading, empty and error states |
+| Client | 42 of 42 passed | API client, form behaviour, filters, status changes, deleting, loading, empty and error states |
 
 Claude Code also ran the main workflows in a real browser, simulated a database outage and tested a
 fresh clone. The [test log](docs/test-log.md) has the details, including the defects found and how they
@@ -242,8 +243,8 @@ were fixed.
 
 ## Known limitations
 
-- **No user accounts.** Anyone who can reach the API can read and change the data, so run it only on
-  your own machine.
+- **No user accounts.** Anyone who can reach the API can read and change the data. It therefore only
+  accepts connections from your own computer by default.
 - **No pagination.** The list shows every match. Searching took 0.4 seconds with 111 records on
   screen and 1.6 seconds with 1,001.
 - **One interview per application.** Later rounds have to go in the notes.
