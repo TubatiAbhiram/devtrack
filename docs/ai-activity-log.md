@@ -27,3 +27,4 @@ Recorded by the developer after using Code0 in VS Code. None recorded yet.
 | 3. Backend | Generated the model, routes, controllers, validation, error handling and API tests. |
 | 4. Frontend | Generated the API layer, pages, components, styles and tests. Found and fixed two defects during browser checks. |
 | 5. Testing and debugging | Tested a fresh clone, probed edge cases, and fixed four defects with regression tests. |
+| 6. Documentation | Wrote the README and took the screenshots. Found and fixed a test setup defect while checking the README. |

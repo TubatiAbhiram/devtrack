@@ -117,3 +117,23 @@ Search time in the production build, including the 300 ms typing delay:
 The list draws every record, so very long lists are slow. Pagination would fix this.
 
 Not yet tested: MongoDB Atlas, Postman, and browsers not based on Chromium.
+
+## Phase 6: documentation checks (2026-12-26, Windows 11, Node 24.16.0)
+
+| Check | Result |
+|---|---|
+| README API example, error example, endpoints and most status codes, against the running app | All matched |
+| README links and images | All exist |
+| Fresh clone of `3225442`, following the README's install and test steps with no cached MongoDB | Client 41 of 41 passed, server 70 of 70 passed |
+| First server test run, including the MongoDB download | 5 minutes |
+| Later server test runs | 13 seconds |
+
+### Defect found and fixed
+
+**Server tests failed when run from the project root.** The MongoDB test library chose its download
+folder from the directory npm was started in. With `npm --prefix server test` it could not find the
+existing copy, so it started an 882 MB download inside a test and timed out. The Phase 5 fresh-clone
+check missed this because it was pointed at an existing copy.
+
+The fix uses a fixed folder, `server/.cache`, and downloads in a setup step with no time limit.
+Installing the server no longer downloads MongoDB at all.
