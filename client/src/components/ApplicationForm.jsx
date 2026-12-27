@@ -89,8 +89,8 @@ export default function ApplicationForm({ application, submitLabel, cancelTo, on
         hint="Optional"
         {...fieldProps('interviewDate')}
       />
-      {/* Separate from the date because Firefox does not report a date and time field that is
-          missing its time. */}
+      {/* Separate from the date because some browsers, such as Firefox 154, do not report a
+          combined field that is only partly filled in. */}
       <FormField
         label="Interview time"
         type="time"

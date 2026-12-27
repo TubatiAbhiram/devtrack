@@ -239,8 +239,9 @@ Claude Code also ran the main workflows in a real browser, simulated a database 
 fresh clone. The [test log](docs/test-log.md) has the details, including the defects found and how they
 were fixed.
 
-**Not tested:** MongoDB Atlas, Postman and Safari. The main workflows passed in Firefox, but the separate
-interview date and time fields were added afterwards and have not been rechecked there.
+The main workflows were also checked in Firefox 162.
+
+**Not tested:** MongoDB Atlas, Postman and Safari.
 
 ## Known limitations
 

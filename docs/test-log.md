@@ -164,9 +164,13 @@ with no console errors.
 
 | Defect | Cause | Fix |
 |---|---|---|
-| A partly filled interview was still dropped without warning in Firefox | Unlike Chromium, Firefox does not report a partly filled date and time field | Use separate date and time fields and ask for whichever is missing. Tests added; one was run against the old code and failed as expected |
+| A partly filled interview was still dropped without warning in Firefox | Unlike Chromium, Firefox 154 does not report a partly filled date and time field | Use separate date and time fields and ask for whichever is missing. Tests added; one was run against the old code and failed as expected |
 | Server tests failed to start on a very slow computer | The MongoDB test library allows 10 seconds to start | Allow 50 seconds |
 
 After both fixes, 70 of 70 server tests and 45 of 45 client tests passed and the client built.
 
-Not yet tested: the separate interview fields in a real browser, MongoDB Atlas, Postman and Safari.
+Firefox then updated itself to version 162, and the same workflows were repeated there. All passed,
+including being asked for a missing interview time, then adding it and saving. Version 162 does report
+a partly filled combined field, so the original defect affects older versions.
+
+Not yet tested: MongoDB Atlas, Postman and Safari.
