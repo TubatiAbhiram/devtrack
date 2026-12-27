@@ -13,7 +13,7 @@ record. The responses below are summaries. Code0 was told not to change any file
 - **Development context:** The app was complete and under final review.
 - **Question given to Code0:** Give an overview of the architecture: the main folders, what each layer does, and how the client, API and database connect.
 - **Code0's response:** Described each folder and the path of a request: page, hook, service, HTTP, route, middleware and controller, Mongoose model, MongoDB. Noted that the server connects to MongoDB before it starts the API.
-- **What I independently verified:** _To be completed by the developer._
+- **What I independently verified:** I opened `/api/health` in the running app. It returned `{"data":{"database":"connected"}}`, so the API was connected to the database.
 - **Checked by Claude Code:** Accurate, with one slip. It said the client calls `VITE_API_URL` by default, but that setting is an optional override and the default is `http://localhost:5000/api`.
 - **Implementation decision:** No change needed.
 - **Final outcome:** Confirmed that the structure can be understood from the code and README.
@@ -23,7 +23,7 @@ record. The responses below are summaries. Code0 was told not to change any file
 - **Development context:** Status changes pass through every layer, so they are a good test of how the parts fit together.
 - **Question given to Code0:** Trace a status change from the click in React to the MongoDB update and back, including what happens if it fails.
 - **Code0's response:** Listed each file and function in order. Pointed out that the controller loads and saves the record rather than using `findByIdAndUpdate`, so that validation runs, and that the list reloads afterwards to respect the current filter and sort order.
-- **What I independently verified:** _To be completed by the developer._
+- **What I independently verified:** I changed an application's status in the running app and refreshed the page. The new status had been saved.
 - **Checked by Claude Code:** Accurate. It left out one failure: an application deleted in the meantime returns 404.
 - **Implementation decision:** No change needed.
 - **Final outcome:** Confirmed that the error handling works as designed.
