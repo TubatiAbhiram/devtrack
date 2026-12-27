@@ -40,8 +40,9 @@ export default function ApplicationForm({ application, submitLabel, cancelTo, on
     setSubmitError(null);
 
     const validationErrors = validateApplication(values);
-    // A partly typed date or time looks empty in values, and would otherwise be lost silently.
-    const { interviewDate, interviewTime } = formRef.current.elements;
+    // A partly typed date or time looks empty in values, so only the input itself can tell.
+    const { applicationDate, interviewDate, interviewTime } = formRef.current.elements;
+    if (applicationDate.validity.badInput) validationErrors.applicationDate = 'Enter the full date';
     if (interviewDate.validity.badInput) validationErrors.interviewDate = 'Enter the full date';
     if (interviewTime.validity.badInput) validationErrors.interviewTime = 'Enter the full time';
     if (Object.keys(validationErrors).length > 0) {

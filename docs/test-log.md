@@ -174,3 +174,11 @@ including being asked for a missing interview time, then adding it and saving. V
 a partly filled combined field, so the original defect affects older versions.
 
 Not yet tested: MongoDB Atlas, Postman and Safari.
+
+## Code0 review follow-up (2026-12-27)
+
+| Defect | Found by | Fix |
+|---|---|---|
+| A partly typed application date was reported as "Application date is required" | Code0's review of the form | Ask for the full date, as the interview date already did. The test failed before the change |
+
+46 of 46 client tests passed and the client built. The server was not changed.

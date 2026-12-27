@@ -178,13 +178,16 @@ describe('form', () => {
     expect(service.createApplication).toHaveBeenCalledWith(expect.objectContaining({ interviewDate: null }));
   });
 
-  it('refuses a partly typed interview date', async () => {
+  it.each([
+    ['application date', /Application date/],
+    ['interview date', 'Interview date'],
+  ])('refuses a partly typed %s', async (name, label) => {
     const user = renderApp('/applications/new');
     await user.type(screen.getByLabelText(/Company name/), 'Acme');
     await user.type(screen.getByLabelText(/Job role/), 'Intern');
     // Chromium reports a day without a month or year as an empty value with badInput set.
     // jsdom cannot represent a partly typed field, so set that state directly.
-    Object.defineProperty(screen.getByLabelText('Interview date'), 'validity', { value: { badInput: true } });
+    Object.defineProperty(screen.getByLabelText(label), 'validity', { value: { badInput: true } });
     await user.click(screen.getByRole('button', { name: 'Add application' }));
 
     expect(screen.getByText('Enter the full date')).toBeInTheDocument();

@@ -233,7 +233,7 @@ Results on 27 December 2026 (Windows 11, Node.js 24.16.0):
 | Suite | Result | Covers |
 |---|---|---|
 | Server | 70 of 70 passed | Every endpoint, validation, search, sorting, dashboard figures, invalid and missing IDs, database failures |
-| Client | 45 of 45 passed | API client, form behaviour, filters, status changes, deleting, loading, empty and error states |
+| Client | 46 of 46 passed | API client, form behaviour, filters, status changes, deleting, loading, empty and error states |
 
 Claude Code also ran the main workflows in a real browser, simulated a database outage and tested a
 fresh clone. The [test log](docs/test-log.md) has the details, including the defects found and how they
@@ -256,6 +256,9 @@ The main workflows were also checked in Firefox 162.
 - **Dates allow for time zones.** The API may accept an application date one day ahead, because it
   can already be tomorrow elsewhere.
 
+- **Clock changes.** An interview time that is skipped when the clocks go forward, such as 02:30, is
+  saved an hour later.
+
 ## AI-assisted development
 
 Two different tools have separate roles in this project. The
@@ -273,8 +276,15 @@ being lost because each one was built on an out-of-date URL. The bug only appear
 
 ### Code0
 
-> **Incomplete:** no Code0 activities have been recorded yet. Three to five real activities will be
-> added here after the developer carries them out in VS Code.
+Code0 was used in VS Code to understand and review the finished code, with GitHub Copilot as its AI
+provider. Claude Code drafted the questions and checked the answers. Code0 did not write any code.
+
+| Activity | Result |
+|---|---|
+| Architecture overview | Described the layers correctly, with one slip about the API address setting |
+| Tracing a status change | Traced every step correctly from the click to the database and back |
+| Comparing date validation | Explained the time zone allowance, but made one wrong claim about an error message |
+| Reviewing the form | Found that a partly typed application date gave a misleading message, which was then fixed. Also found the clock change limitation listed above. A third suggestion was declined |
 
 ## Future improvements
 
