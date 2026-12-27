@@ -29,3 +29,4 @@ Recorded by the developer after using Code0 in VS Code. None recorded yet.
 | 5. Testing and debugging | Tested a fresh clone, probed edge cases, and fixed four defects with regression tests. |
 | 6. Documentation | Wrote the README and took the screenshots. Found and fixed a test setup defect while checking the README. |
 | 7. Final review | Reviewed the project against the assessment criteria. Found and fixed two defects. |
+| After the review | Checked the app in Firefox. Fixed an interview being dropped there, and server tests failing on a slow computer. |

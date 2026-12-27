@@ -155,3 +155,18 @@ Installing the server no longer downloads MongoDB at all.
 | Other devices on the same network could read and change the data | Express listens on every network address by default, and there is no login | Listen only on `127.0.0.1` unless `HOST` is set. Checked against the running server, not by an automated test |
 
 Not yet tested: MongoDB Atlas, Postman, and browsers not based on Chromium.
+
+## Firefox check (2026-12-27, Windows 11, Node 24.16.0)
+
+An automated script ran the app in Firefox 154 with a temporary MongoDB. Required fields, adding,
+editing, changing status, searching, the dashboard, deleting and the "not found" page all worked,
+with no console errors.
+
+| Defect | Cause | Fix |
+|---|---|---|
+| A partly filled interview was still dropped without warning in Firefox | Unlike Chromium, Firefox does not report a partly filled date and time field | Use separate date and time fields and ask for whichever is missing. Tests added; one was run against the old code and failed as expected |
+| Server tests failed to start on a very slow computer | The MongoDB test library allows 10 seconds to start | Allow 50 seconds |
+
+After both fixes, 70 of 70 server tests and 45 of 45 client tests passed and the client built.
+
+Not yet tested: the separate interview fields in a real browser, MongoDB Atlas, Postman and Safari.

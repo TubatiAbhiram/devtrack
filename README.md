@@ -228,18 +228,19 @@ The tests need no configuration. Server tests use a temporary MongoDB and never 
 **The first server test run downloads MongoDB** (about 880 MB on Windows) into `server/.cache`, so it
 can take several minutes. Later runs take seconds. Running the app does not need this download.
 
-Results on 26 December 2026 (Windows 11, Node.js 24.16.0):
+Results on 27 December 2026 (Windows 11, Node.js 24.16.0):
 
 | Suite | Result | Covers |
 |---|---|---|
 | Server | 70 of 70 passed | Every endpoint, validation, search, sorting, dashboard figures, invalid and missing IDs, database failures |
-| Client | 42 of 42 passed | API client, form behaviour, filters, status changes, deleting, loading, empty and error states |
+| Client | 45 of 45 passed | API client, form behaviour, filters, status changes, deleting, loading, empty and error states |
 
 Claude Code also ran the main workflows in a real browser, simulated a database outage and tested a
 fresh clone. The [test log](docs/test-log.md) has the details, including the defects found and how they
 were fixed.
 
-**Not tested:** MongoDB Atlas, Postman, Firefox and Safari.
+**Not tested:** MongoDB Atlas, Postman and Safari. The main workflows passed in Firefox, but the separate
+interview date and time fields were added afterwards and have not been rechecked there.
 
 ## Known limitations
 
