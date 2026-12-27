@@ -81,9 +81,11 @@ You need:
 - **A MongoDB database.** Either a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster or a
   local MongoDB server.
 
-After cloning the repository, run these from the `devtrack` folder:
+Clone the repository and install the packages:
 
 ```sh
+git clone https://github.com/TubatiAbhiram/devtrack.git
+cd devtrack
 npm --prefix server ci
 npm --prefix client ci
 ```
@@ -255,7 +257,6 @@ The main workflows were also checked in Firefox 162.
 - **The status list is defined twice,** once in the client and once in the server.
 - **Dates allow for time zones.** The API may accept an application date one day ahead, because it
   can already be tomorrow elsewhere.
-
 - **Clock changes.** An interview time that is skipped when the clocks go forward, such as 02:30, is
   saved an hour later.
 
