@@ -33,7 +33,7 @@ record. The responses below are summaries. Code0 was told not to change any file
 - **Development context:** Date handling had produced several defects during testing.
 - **Question given to Code0:** Explain how dates are validated on the client and the server, the differences, and any invalid input that could still get through.
 - **Code0's response:** Explained the server's strict formats and its 14-hour time zone allowance, and that the API can therefore accept tomorrow's date when the form would not.
-- **What I independently verified:** _To be completed by the developer._
+- **What I independently verified:** I submitted the form with tomorrow's date. It was refused with "Application date cannot be in the future".
 - **Checked by Claude Code:** The main points are right, and the allowance was already listed in the README. One claim was wrong: it said a partly typed application date gets the message "Enter the full date". It did not, as Code0 itself reported in Activity 4. Impossible times and time zones were also tested and are rejected.
 - **Implementation decision:** Keep the time zone allowance. Without it, users ahead of the server's time zone could not enter today's date.
 - **Final outcome:** No change, but it led to the review in Activity 4.
@@ -43,7 +43,7 @@ record. The responses below are summaries. Code0 was told not to change any file
 - **Development context:** The interview field had just been split into a date and a time.
 - **Question given to Code0:** Review `ApplicationForm.jsx` and `applicationForm.js` and give up to three improvements or possible bugs.
 - **Code0's response:** (1) A partly typed application date is reported as missing instead of incomplete. (2) The client does not reject impossible dates such as 2026-02-31. (3) An interview time skipped by a daylight saving change is silently moved.
-- **What I independently verified:** _To be completed by the developer._
+- **What I independently verified:** After the fix, I submitted the form with only the day of the application date filled in. It showed "Enter the full date".
 - **Checked by Claude Code:** (1) Correct. (2) True of the function alone, but the date field cannot produce such a value and the server rejects it. (3) Correct: 02:30 on 14 March 2027 in New York becomes 03:30.
 - **Implementation decision:** (1) Fix. (2) Decline, because it would repeat a check the server already makes. (3) Record as a known limitation, because it affects one hour a year in some countries.
 - **Final outcome:** Claude Code fixed (1) with a test that failed before the change, and added (3) to the README.
