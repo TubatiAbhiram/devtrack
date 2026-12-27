@@ -1,9 +1,9 @@
 import request from 'supertest';
-import { MongoMemoryServer } from 'mongodb-memory-server-core';
 import mongoose from 'mongoose';
 import { afterAll, describe, expect, it } from 'vitest';
 import app from '../app.js';
 import { connectDatabase } from '../config/db.js';
+import { startMongo } from './helpers/mongo.js';
 
 describe('GET /api/health', () => {
   let mongo;
@@ -21,7 +21,7 @@ describe('GET /api/health', () => {
   });
 
   it('returns 200 once the database is connected', async () => {
-    mongo = await MongoMemoryServer.create();
+    mongo = await startMongo();
     await connectDatabase(mongo.getUri());
 
     const response = await request(app).get('/api/health');

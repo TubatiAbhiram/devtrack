@@ -9,7 +9,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     globalSetup: './tests/globalSetup.js',
-    // Starting MongoDB can be slow on a busy machine.
+    // Starting MongoDB can be slow on a busy machine. tests/helpers/mongo.js allows for it too.
     testTimeout: 30_000,
     hookTimeout: 60_000,
   },

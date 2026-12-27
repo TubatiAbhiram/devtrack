@@ -24,7 +24,7 @@ describe('dates', () => {
 describe('validateApplication', () => {
   it('accepts valid values, including an interview on the application date', () => {
     expect(validateApplication(valid)).toEqual({});
-    expect(validateApplication({ ...valid, interviewDate: '2026-01-15T00:00' })).toEqual({});
+    expect(validateApplication({ ...valid, interviewDate: '2026-01-15', interviewTime: '00:00' })).toEqual({});
     expect(validateApplication({ ...valid, applicationDate: todayLocal() })).toEqual({});
   });
 
@@ -34,7 +34,6 @@ describe('validateApplication', () => {
     ['applicationDate', ''],
     ['applicationDate', '2999-01-01'],
     ['applicationDate', '0026-12-20'],
-    ['interviewDate', '2026-01-14T23:59'],
     ['jobUrl', 'example.com'],
     ['jobUrl', 'http:example.com'],
     ['jobUrl', 'javascript:alert(1)'],
@@ -42,6 +41,19 @@ describe('validateApplication', () => {
   ])('rejects invalid %s', (field, value) => {
     expect(Object.keys(validateApplication({ ...valid, [field]: value }))).toEqual([field]);
   });
+});
+
+it('rejects an interview before the application date', () => {
+  const values = { ...valid, interviewDate: '2026-01-14', interviewTime: '23:59' };
+  expect(Object.keys(validateApplication(values))).toEqual(['interviewDate']);
+});
+
+it('splits an interview into a local date and time, and sends it back unchanged', () => {
+  const interviewDate = new Date(2030, 0, 5, 10, 30).toISOString();
+  const values = toFormValues({ interviewDate });
+  expect(values).toMatchObject({ interviewDate: '2030-01-05', interviewTime: '10:30' });
+  expect(toApiPayload(values).interviewDate).toBe(interviewDate);
+  expect(toApiPayload(values)).not.toHaveProperty('interviewTime');
 });
 
 it('sends an empty interview date as null', () => {

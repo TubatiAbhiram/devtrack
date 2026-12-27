@@ -40,11 +40,10 @@ export default function ApplicationForm({ application, submitLabel, cancelTo, on
     setSubmitError(null);
 
     const validationErrors = validateApplication(values);
-    // A date without a time looks the same as an empty field in values. Only the input itself
-    // knows the difference, and without this check the interview would be lost silently.
-    if (formRef.current.elements.interviewDate.validity.badInput) {
-      validationErrors.interviewDate = 'Enter both a date and a time';
-    }
+    // A partly typed date or time looks empty in values, and would otherwise be lost silently.
+    const { interviewDate, interviewTime } = formRef.current.elements;
+    if (interviewDate.validity.badInput) validationErrors.interviewDate = 'Enter the full date';
+    if (interviewTime.validity.badInput) validationErrors.interviewTime = 'Enter the full time';
     if (Object.keys(validationErrors).length > 0) {
       showErrors(validationErrors);
       return;
@@ -85,15 +84,24 @@ export default function ApplicationForm({ application, submitLabel, cancelTo, on
         {STATUSES.map((status) => <option key={status}>{status}</option>)}
       </FormField>
       <FormField
-        label="Interview date and time"
-        type="datetime-local"
-        hint="Optional, in your local time"
+        label="Interview date"
+        type="date"
+        hint="Optional"
         {...fieldProps('interviewDate')}
+      />
+      {/* Separate from the date because Firefox does not report a date and time field that is
+          missing its time. */}
+      <FormField
+        label="Interview time"
+        type="time"
+        hint="In your local time"
+        {...fieldProps('interviewTime')}
       />
       <FormField
         label="Job URL"
         type="url"
         placeholder="https://"
+        className="field--wide"
         {...fieldProps('jobUrl')}
       />
       <FormField

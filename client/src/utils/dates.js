@@ -14,7 +14,7 @@ export const formatDate = (dateOnly) =>
 export const formatDateTime = (isoString) =>
   new Date(isoString).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
-// <input type="datetime-local"> works with local time and has no zone, unlike the API.
+// Date and time inputs work in local time and have no zone, unlike the API.
 export function isoToLocalInput(isoString) {
   if (!isoString) return '';
   const date = new Date(isoString);

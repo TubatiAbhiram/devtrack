@@ -158,18 +158,36 @@ describe('form', () => {
     expect(service.createApplication).not.toHaveBeenCalled();
   });
 
-  it('refuses a half-filled interview instead of saving without it', async () => {
+  it.each([
+    ['Interview date', '2099-01-05', 'Interview time', 'Enter the interview time'],
+    ['Interview time', '10:30', 'Interview date', 'Enter the interview date'],
+  ])('refuses an interview with only one part: %s', async (filled, value, missing, message) => {
     const user = renderApp('/applications/new');
     await user.type(screen.getByLabelText(/Company name/), 'Acme');
     await user.type(screen.getByLabelText(/Job role/), 'Intern');
-    // Browsers report a date without a time as an empty value with badInput set.
-    // jsdom cannot represent a half-filled field, so set that state directly.
-    const interview = screen.getByLabelText('Interview date and time');
-    Object.defineProperty(interview, 'validity', { value: { badInput: true } });
+    await user.type(screen.getByLabelText(filled), value);
     await user.click(screen.getByRole('button', { name: 'Add application' }));
 
-    expect(screen.getByText('Enter both a date and a time')).toBeInTheDocument();
-    expect(interview).toHaveFocus();
+    expect(screen.getByText(message)).toBeInTheDocument();
+    expect(screen.getByLabelText(missing)).toHaveFocus();
+    expect(service.createApplication).not.toHaveBeenCalled();
+
+    // Clearing the other part instead means there is no interview, which is allowed.
+    await user.clear(screen.getByLabelText(filled));
+    await user.click(screen.getByRole('button', { name: 'Add application' }));
+    expect(service.createApplication).toHaveBeenCalledWith(expect.objectContaining({ interviewDate: null }));
+  });
+
+  it('refuses a partly typed interview date', async () => {
+    const user = renderApp('/applications/new');
+    await user.type(screen.getByLabelText(/Company name/), 'Acme');
+    await user.type(screen.getByLabelText(/Job role/), 'Intern');
+    // Chromium reports a day without a month or year as an empty value with badInput set.
+    // jsdom cannot represent a partly typed field, so set that state directly.
+    Object.defineProperty(screen.getByLabelText('Interview date'), 'validity', { value: { badInput: true } });
+    await user.click(screen.getByRole('button', { name: 'Add application' }));
+
+    expect(screen.getByText('Enter the full date')).toBeInTheDocument();
     expect(service.createApplication).not.toHaveBeenCalled();
   });
 

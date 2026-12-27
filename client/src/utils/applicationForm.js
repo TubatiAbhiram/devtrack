@@ -11,21 +11,24 @@ const MAX_LENGTHS = {
 };
 
 export function toFormValues(application) {
+  const [interviewDate, interviewTime = ''] = isoToLocalInput(application?.interviewDate).split('T');
+
   return {
     companyName: application?.companyName ?? '',
     jobRole: application?.jobRole ?? '',
     applicationDate: application?.applicationDate ?? todayLocal(),
     status: application?.status ?? 'Applied',
-    interviewDate: isoToLocalInput(application?.interviewDate),
+    interviewDate,
+    interviewTime,
     jobUrl: application?.jobUrl ?? '',
     description: application?.description ?? '',
     notes: application?.notes ?? '',
   };
 }
 
-export const toApiPayload = (values) => ({
+export const toApiPayload = ({ interviewTime, ...values }) => ({
   ...values,
-  interviewDate: localInputToIso(values.interviewDate),
+  interviewDate: localInputToIso(values.interviewDate && `${values.interviewDate}T${interviewTime}`),
 });
 
 // URL.canParse alone accepts "http:example.com", which browsers treat as a relative link.
@@ -49,8 +52,14 @@ export function validateApplication(values) {
     errors.applicationDate = 'Application date must be in 2000 or later';
   } else if (values.applicationDate > todayLocal()) {
     errors.applicationDate = 'Application date cannot be in the future';
-  } else if (values.interviewDate && values.interviewDate.slice(0, 10) < values.applicationDate) {
+  } else if (values.interviewDate && values.interviewDate < values.applicationDate) {
     errors.interviewDate = 'Interview date cannot be before the application date';
+  }
+
+  if (values.interviewDate && !values.interviewTime) {
+    errors.interviewTime = 'Enter the interview time';
+  } else if (values.interviewTime && !values.interviewDate) {
+    errors.interviewDate = 'Enter the interview date';
   }
 
   const jobUrl = values.jobUrl.trim();
